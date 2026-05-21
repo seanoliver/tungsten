@@ -1,1 +1,14 @@
-
+.theme-dark {
+  --background-primary: #1a1714;
+  --background-primary-alt: #221e1a;
+  --background-secondary: #221e1a;
+  --background-secondary-alt: #2a251f;
+  --text-normal: #e8e0d4;
+  --text-muted: #b3a995;
+  --text-faint: #7d7565;
+  --text-accent: #d99a4e;
+  --interactive-accent: #d99a4e;
+  --font-text: "Operator Mono", "MonoLisa", "Cascadia Code", ui-monospace, monospace;
+  --font-interface: "Operator Mono", "MonoLisa", "Cascadia Code", ui-monospace, monospace;
+  --font-monospace: "Berkeley Mono", "MonoLisa", "JetBrains Mono", ui-monospace, monospace;
+}

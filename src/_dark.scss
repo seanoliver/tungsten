@@ -1,1 +1,20 @@
-// Dark mode variable assignments (.theme-dark)
+@use 'tokens';
+
+.theme-dark {
+  --background-primary:        #{tokens.$bg-base};
+  --background-primary-alt:    #{tokens.$bg-surface-1};
+  --background-secondary:      #{tokens.$bg-surface-1};
+  --background-secondary-alt:  #{tokens.$bg-surface-2};
+
+  --text-normal: #{tokens.$text-normal};
+  --text-muted:  #{tokens.$text-muted};
+  --text-faint:  #{tokens.$text-faint};
+
+  --text-accent:        #{tokens.$accent};
+  --interactive-accent: #{tokens.$accent};
+
+  // Monospace-first: prose + UI use the prose stack, code uses the code stack.
+  --font-text:       #{tokens.$font-prose};
+  --font-interface:  #{tokens.$font-prose};
+  --font-monospace:  #{tokens.$font-code};
+}
