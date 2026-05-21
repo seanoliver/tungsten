@@ -70,3 +70,22 @@ body {
   color: #7d7565;
   font-style: italic;
 }
+
+input[type=checkbox] {
+  appearance: none;
+  width: 1em;
+  height: 1em;
+  border: 1px solid var(--text-faint);
+  border-radius: 3px;
+  background: transparent;
+}
+
+input[type=checkbox]:checked {
+  background: #d99a4e;
+  border-color: #d99a4e;
+}
+
+.markdown-rendered li.task-list-item.is-checked {
+  color: var(--text-faint);
+  text-decoration: none;
+}

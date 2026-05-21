@@ -1,1 +1,20 @@
-// Tasks / checkboxes
+@use '../tokens';
+
+// Square, mono-flavored checkboxes with amber check state.
+input[type="checkbox"] {
+  appearance: none;
+  width: 1em; height: 1em;
+  border: 1px solid var(--text-faint);
+  border-radius: 3px;
+  background: transparent;
+}
+input[type="checkbox"]:checked {
+  background: #{tokens.$accent};
+  border-color: #{tokens.$accent};
+}
+
+// Completed task text: muted, not strikethrough-heavy.
+.markdown-rendered li.task-list-item.is-checked {
+  color: var(--text-faint);
+  text-decoration: none;
+}
