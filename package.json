@@ -2,10 +2,11 @@
   "name": "tungsten-obsidian-theme",
   "version": "0.0.1",
   "private": true,
-  "description": "Tungsten — a warm, monospace-first Obsidian theme.",
+  "description": "Tungsten — a warm Obsidian theme with a duospaced, terminal aesthetic.",
   "scripts": {
     "build": "sass src/theme.scss theme.css --no-source-map --style=expanded",
-    "watch": "sass --watch src/theme.scss theme.css --no-source-map --style=expanded"
+    "watch": "sass --watch src/theme.scss theme.css --no-source-map --style=expanded",
+    "dev": "sass --watch src/theme.scss:test-vault/.obsidian/snippets/tungsten-dev.css --no-source-map --style=expanded"
   },
   "devDependencies": {
     "sass": "^1.77.0"
