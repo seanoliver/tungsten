@@ -29,15 +29,14 @@ body {
   --heading-formatting: #{tokens.$text-faint};
 }
 
-// Slight terminal letter-spacing; divider under H2. Live Preview + reading view.
+// Slight terminal letter-spacing + a divider under every heading.
+// Live Preview (.HyperMD-header-N) + reading view.
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
 :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
     .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
   letter-spacing: 0.02em;
-}
-
-.markdown-rendered h2,
-.HyperMD-header-2 {
   border-bottom: 1px solid var(--background-modifier-border);
-  padding-bottom: 0.2em;
+  // !important: in Live Preview, CodeMirror's .cm-line `padding` shorthand resets
+  // padding-bottom to 0, so the gap rendered only in reading view without this.
+  padding-bottom: 0.35em !important;
 }
