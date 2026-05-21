@@ -1,1 +1,26 @@
-// Tungsten tokens — single source of truth
+// Tungsten tokens — single source of truth. Values are starting points; tune in Obsidian.
+
+// Warm dark surfaces
+$bg-base:      #1a1714;
+$bg-surface-1: #221e1a;
+$bg-surface-2: #2a251f;
+
+// Warm text
+$text-normal:  #e8e0d4;
+$text-muted:   #b3a995;
+$text-faint:   #7d7565;
+
+// Accents
+$accent:       #d99a4e; // signature amber/ochre
+$accent-2:     #c97b56; // clay-red
+
+// Code syntax (warm, low-saturation)
+$syn-keyword:  #c97b56; // clay
+$syn-string:   #9aa56b; // olive/sage
+$syn-function: #d9a441; // gold
+$syn-constant: #b58cc0; // mauve
+$syn-comment:  #7d7565; // muted warm
+
+// Type
+$font-prose: '"Operator Mono", "MonoLisa", "Cascadia Code", ui-monospace, monospace';
+$font-code:  '"Berkeley Mono", "MonoLisa", "JetBrains Mono", ui-monospace, monospace';
