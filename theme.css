@@ -12,3 +12,20 @@
   --font-interface: "Operator Mono", "MonoLisa", "Cascadia Code", ui-monospace, monospace;
   --font-monospace: "Berkeley Mono", "MonoLisa", "JetBrains Mono", ui-monospace, monospace;
 }
+
+body {
+  --font-text-size: 16px;
+  --line-height-normal: 1.6;
+  --file-line-width: 42rem;
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3 {
+  letter-spacing: 0.02em;
+}
+
+.markdown-rendered h2 {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.2em;
+}
