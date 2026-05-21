@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Disposable Obsidian test vault (not part of the published theme)
+test-vault/
+
+# OS / editor
+.DS_Store
+
+# Build artifacts we don't want — NOTE: theme.css IS committed (Obsidian loads it)
+*.css.map
