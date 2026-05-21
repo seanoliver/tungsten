@@ -29,3 +29,44 @@ body {
   border-bottom: 1px solid var(--background-modifier-border);
   padding-bottom: 0.2em;
 }
+
+.markdown-rendered code,
+.cm-inline-code {
+  background: var(--background-secondary);
+  border-radius: 4px;
+}
+
+.token.keyword {
+  color: #c97b56;
+}
+
+.token.string {
+  color: #9aa56b;
+}
+
+.token.function {
+  color: #d9a441;
+}
+
+.token.constant,
+.token.number {
+  color: #b58cc0;
+}
+
+.token.comment {
+  color: #7d7565;
+  font-style: italic;
+}
+
+.cm-keyword {
+  color: #c97b56;
+}
+
+.cm-string {
+  color: #9aa56b;
+}
+
+.cm-comment {
+  color: #7d7565;
+  font-style: italic;
+}

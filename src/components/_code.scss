@@ -1,1 +1,20 @@
-// Code blocks + inline code + syntax colors
+@use '../tokens';
+
+.markdown-rendered code,
+.cm-inline-code {
+  background: var(--background-secondary);
+  border-radius: 4px;
+}
+
+// Syntax — reading view (Prism)
+.token.keyword  { color: #{tokens.$syn-keyword}; }
+.token.string   { color: #{tokens.$syn-string}; }
+.token.function { color: #{tokens.$syn-function}; }
+.token.constant,
+.token.number   { color: #{tokens.$syn-constant}; }
+.token.comment  { color: #{tokens.$syn-comment}; font-style: italic; }
+
+// Syntax — editor (CodeMirror)
+.cm-keyword  { color: #{tokens.$syn-keyword}; }
+.cm-string   { color: #{tokens.$syn-string}; }
+.cm-comment  { color: #{tokens.$syn-comment}; font-style: italic; }
