@@ -5,6 +5,9 @@ $bg-base:      #1a1714;
 $bg-surface-1: #221e1a;
 $bg-surface-2: #2a251f;
 
+// Borders / dividers (warm, clearly visible against $bg-base)
+$border: #423a30;
+
 // Warm text
 $text-normal:  #e8e0d4;
 $text-muted:   #b3a995;
@@ -22,5 +25,8 @@ $syn-constant: #b58cc0; // mauve
 $syn-comment:  #7d7565; // muted warm
 
 // Type
-$font-prose: '"Operator Mono", "MonoLisa", "Cascadia Code", ui-monospace, monospace';
+// Prose + UI: iA Writer Quattro (duospaced — readable, keeps technical character).
+// Open-source (SIL OFL), so it can be bundled in the published theme later.
+$font-prose: '"iA Writer Quattro S", "iA Writer Quattro V", ui-monospace, monospace';
+// Code: true monospace (alignment matters).
 $font-code:  '"Berkeley Mono", "MonoLisa", "JetBrains Mono", ui-monospace, monospace';

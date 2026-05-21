@@ -13,6 +13,8 @@
   --text-accent:        #{tokens.$accent};
   --interactive-accent: #{tokens.$accent};
 
+  --background-modifier-border: #{tokens.$border};
+
   // Monospace-first: prose + UI use the prose stack, code uses the code stack.
   --font-text:       #{tokens.$font-prose};
   --font-interface:  #{tokens.$font-prose};

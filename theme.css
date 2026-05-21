@@ -8,8 +8,9 @@
   --text-faint: #7d7565;
   --text-accent: #d99a4e;
   --interactive-accent: #d99a4e;
-  --font-text: "Operator Mono", "MonoLisa", "Cascadia Code", ui-monospace, monospace;
-  --font-interface: "Operator Mono", "MonoLisa", "Cascadia Code", ui-monospace, monospace;
+  --background-modifier-border: #423a30;
+  --font-text: "iA Writer Quattro S", "iA Writer Quattro V", ui-monospace, monospace;
+  --font-interface: "iA Writer Quattro S", "iA Writer Quattro V", ui-monospace, monospace;
   --font-monospace: "Berkeley Mono", "MonoLisa", "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -19,13 +20,36 @@ body {
   --file-line-width: 42rem;
 }
 
-.markdown-rendered h1,
-.markdown-rendered h2,
-.markdown-rendered h3 {
+body {
+  --h1-size: 1.25em;
+  --h2-size: 1.15em;
+  --h3-size: 1.15em;
+  --h4-size: 1.15em;
+  --h5-size: 1.1em;
+  --h6-size: 1.1em;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 400;
+  --h5-weight: 400;
+  --h6-weight: 400;
+  --h1-color: #d99a4e;
+  --h2-color: #e8e0d4;
+  --h3-color: #e8e0d4;
+  --h4-color: #b3a995;
+  --h5-color: #b3a995;
+  --h6-color: #7d7565;
+  --heading-formatting: #7d7565;
+}
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
+.HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
   letter-spacing: 0.02em;
 }
 
-.markdown-rendered h2 {
+.markdown-rendered h2,
+.HyperMD-header-2 {
   border-bottom: 1px solid var(--background-modifier-border);
   padding-bottom: 0.2em;
 }
@@ -88,4 +112,17 @@ input[type=checkbox]:checked {
 .markdown-rendered li.task-list-item.is-checked {
   color: var(--text-faint);
   text-decoration: none;
+}
+
+kbd {
+  font-family: var(--font-monospace);
+  font-size: 0.8em;
+  line-height: 1;
+  padding: 0.2em 0.5em;
+  color: var(--text-normal);
+  background: var(--background-secondary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 5px;
+  box-shadow: 0 2px 0 var(--background-modifier-border);
+  white-space: nowrap;
 }

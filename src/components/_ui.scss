@@ -1,1 +1,17 @@
 // Buttons, inputs, modals, misc UI
+
+// Keyboard keys: style <kbd> as a warm keycap. Renders the same in Live Preview
+// and reading view (inline HTML), so no view-specific selectors needed.
+kbd {
+  font-family: var(--font-monospace);
+  font-size: 0.8em;
+  line-height: 1;
+  padding: 0.2em 0.5em;
+  color: var(--text-normal);
+  background: var(--background-secondary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 5px;
+  // The chunky bottom edge that reads as a physical key.
+  box-shadow: 0 2px 0 var(--background-modifier-border);
+  white-space: nowrap;
+}

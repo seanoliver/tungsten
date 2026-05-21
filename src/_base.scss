@@ -1,19 +1,6 @@
-// Comfortable reading defaults + terminal-flavored hierarchy.
+// Comfortable reading defaults. (Heading styling lives in components/_headings.scss.)
 body {
   --font-text-size: 16px;
   --line-height-normal: 1.6;
   --file-line-width: 42rem; // sane measure for mono
-}
-
-// Headings: hierarchy from size/weight/spacing, not typeface.
-.markdown-rendered h1,
-.markdown-rendered h2,
-.markdown-rendered h3 {
-  letter-spacing: 0.02em;
-}
-
-// Terminal-style rule under H1/H2 (tune in QA).
-.markdown-rendered h2 {
-  border-bottom: 1px solid var(--background-modifier-border);
-  padding-bottom: 0.2em;
 }
