@@ -1,1 +1,34 @@
-// Tables
+@use '../tokens';
+
+// Tables — editorial, horizontal-rules-only (no grid box / vertical lines).
+// Scope to content tables in both reading view and Live Preview.
+:is(.markdown-rendered, .markdown-source-view) {
+  table {
+    border-collapse: collapse;
+    border: none;
+    width: 100%;
+  }
+
+  th, td {
+    border: none;
+    // Default alignment only — explicit markdown column alignment (inline style) wins.
+    text-align: left;
+    padding: 0.5em 0.9em;
+  }
+
+  // Header: small-caps-style label — uppercase, letter-spaced, muted, with a
+  // clear underline rule.
+  thead th {
+    border-bottom: 2px solid #{tokens.$border};
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  // Faint warm zebra to separate rows (no per-row dividers needed).
+  tbody tr:nth-child(even) {
+    background-color: #{tokens.$bg-surface-1};
+  }
+}
