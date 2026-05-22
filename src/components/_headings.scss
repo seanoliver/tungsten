@@ -74,6 +74,14 @@ body {
   display: none;
 }
 
+// Hiding the # marker leaves the space that followed it, nudging the text right by
+// one space. Pull it back so Live Preview headings are flush with body text.
+// (Reading view has no # in the DOM, so it's already flush — LP only.)
+:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
+    .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
+  text-indent: -0.5em;
+}
+
 // Center the hover fold/collapse arrow in the gap so it doesn't touch the text.
 :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
     .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) .cm-fold-indicator {

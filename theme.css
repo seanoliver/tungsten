@@ -93,6 +93,11 @@ body {
 }
 
 :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
+.HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
+  text-indent: -0.5em;
+}
+
+:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
 .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) .cm-fold-indicator {
   margin-right: 0.4em;
   margin-left: 0.2em;
