@@ -103,10 +103,40 @@ body {
   margin-left: 0.2em;
 }
 
-.markdown-rendered code,
+body {
+  --code-background: #2a251f;
+}
+
+.markdown-rendered pre {
+  padding: 0.9em 1em;
+  border: 1px solid #423a30;
+  border-radius: 6px;
+}
+
+.HyperMD-codeblock {
+  border-left: 1px solid #423a30;
+  border-right: 1px solid #423a30;
+  padding-left: 1em !important;
+  padding-right: 1em !important;
+}
+
+.HyperMD-codeblock-begin {
+  border-top: 1px solid #423a30;
+  border-radius: 6px 6px 0 0;
+}
+
+.HyperMD-codeblock-end {
+  border-bottom: 1px solid #423a30;
+  border-radius: 0 0 6px 6px;
+}
+
+.markdown-rendered :not(pre) > code,
 .cm-inline-code {
-  background: var(--background-secondary);
+  background: var(--code-background);
+  border: 1px solid #423a30;
   border-radius: 4px;
+  padding: 0.1em 0.4em;
+  font-size: 0.9em;
 }
 
 .token.keyword {

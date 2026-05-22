@@ -1,9 +1,43 @@
 @use '../tokens';
 
-.markdown-rendered code,
+// Warm surface for all code (drives reading-view <pre> and Live Preview code lines).
+body {
+  --code-background: #{tokens.$bg-surface-2};
+}
+
+// --- Fenced blocks: warm card with a visible border ---
+// Reading view: a single <pre> wrapper.
+.markdown-rendered pre {
+  padding: 0.9em 1em;
+  border: 1px solid #{tokens.$border};
+  border-radius: 6px;
+}
+
+// Live Preview: the block is a stack of .cm-line.HyperMD-codeblock; build the border
+// from side rules on every line + top/bottom on the fence lines.
+.HyperMD-codeblock {
+  border-left: 1px solid #{tokens.$border};
+  border-right: 1px solid #{tokens.$border};
+  padding-left: 1em !important;
+  padding-right: 1em !important;
+}
+.HyperMD-codeblock-begin {
+  border-top: 1px solid #{tokens.$border};
+  border-radius: 6px 6px 0 0;
+}
+.HyperMD-codeblock-end {
+  border-bottom: 1px solid #{tokens.$border};
+  border-radius: 0 0 6px 6px;
+}
+
+// --- Inline code: a warm chip ---
+.markdown-rendered :not(pre) > code,
 .cm-inline-code {
-  background: var(--background-secondary);
+  background: var(--code-background);
+  border: 1px solid #{tokens.$border};
   border-radius: 4px;
+  padding: 0.1em 0.4em;
+  font-size: 0.9em;
 }
 
 // Syntax — reading view (Prism)
