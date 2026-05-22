@@ -370,6 +370,93 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
   content: none;
 }
 
+.callout {
+  --callout-color: 129, 157, 176;
+}
+
+.callout[data-callout=note],
+.callout[data-callout=info],
+.callout[data-callout=todo] {
+  --callout-color: 129, 157, 176;
+}
+
+.callout[data-callout=abstract],
+.callout[data-callout=summary],
+.callout[data-callout=tldr] {
+  --callout-color: 142, 150, 192;
+}
+
+.callout[data-callout=tip],
+.callout[data-callout=hint],
+.callout[data-callout=important] {
+  --callout-color: 111, 170, 154;
+}
+
+.callout[data-callout=success],
+.callout[data-callout=check],
+.callout[data-callout=done] {
+  --callout-color: 142, 168, 99;
+}
+
+.callout[data-callout=question],
+.callout[data-callout=help],
+.callout[data-callout=faq] {
+  --callout-color: 214, 182, 84;
+}
+
+.callout[data-callout=warning],
+.callout[data-callout=caution],
+.callout[data-callout=attention] {
+  --callout-color: 216, 146, 78;
+}
+
+.callout[data-callout=failure],
+.callout[data-callout=fail],
+.callout[data-callout=missing] {
+  --callout-color: 196, 122, 90;
+}
+
+.callout[data-callout=danger],
+.callout[data-callout=error],
+.callout[data-callout=bug] {
+  --callout-color: 205, 104, 84;
+}
+
+.callout[data-callout=example] {
+  --callout-color: 178, 142, 196;
+}
+
+.callout[data-callout=quote],
+.callout[data-callout=cite] {
+  --callout-color: 138, 129, 117;
+}
+
+.callout {
+  background-color: rgba(var(--callout-color), 0.06);
+  border: none;
+  border-left: 3px solid rgb(var(--callout-color));
+  border-radius: 0 6px 6px 0;
+}
+
+.callout-title {
+  align-items: center;
+  gap: 0.5em;
+  padding-top: 0.3em;
+}
+
+.callout-title-inner {
+  font-weight: 400;
+}
+
+.callout-icon {
+  display: flex;
+  align-items: center;
+}
+.callout-icon svg {
+  width: 0.85em;
+  height: 0.85em;
+}
+
 kbd {
   font-family: var(--font-monospace);
   font-size: 0.8em;
