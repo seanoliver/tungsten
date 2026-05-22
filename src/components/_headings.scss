@@ -1,7 +1,8 @@
 @use '../tokens';
+@use 'sass:color';
 
 // Near-uniform heading sizes (Minimal-style): a touch larger than body, not dramatic.
-// Levels are distinguished by color + weight — and, in Live Preview, the # marker count.
+// Levels are distinguished by color + weight — and the muted # markers in the margin.
 // Obsidian's --hN-* variables drive Live Preview and reading view together.
 body {
   --h1-size: 1.25em;
@@ -25,18 +26,57 @@ body {
   --h5-color: #{tokens.$text-muted};
   --h6-color: #{tokens.$text-faint};
 
-  // The # markers in Live Preview — quiet, but the count signals the level.
-  --heading-formatting: #{tokens.$text-faint};
+  // The # markers — very muted/semi-transparent. They hang in the left margin and
+  // the count signals the level. Drives Live Preview marker color directly.
+  --heading-formatting: #{color.change(tokens.$text-faint, $alpha: 0.45)};
 }
 
-// Slight terminal letter-spacing + a divider under every heading.
-// Live Preview (.HyperMD-header-N) + reading view.
+// Headings: terminal letter-spacing, no divider. position: relative anchors the
+// hanging # markers. Live Preview (.HyperMD-header-N) + reading view (h1..h6).
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
 :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
     .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
   letter-spacing: 0.02em;
-  border-bottom: 1px solid var(--background-modifier-border);
-  // !important: in Live Preview, CodeMirror's .cm-line `padding` shorthand resets
-  // padding-bottom to 0, so the gap rendered only in reading view without this.
+  position: relative;
+  // Keep the established bottom spacing rhythm (was paired with a divider).
+  // !important: CodeMirror's .cm-line `padding` shorthand resets padding-bottom to 0.
   padding-bottom: 0.35em !important;
+}
+
+// --- Synthesize always-on # markers in BOTH render paths ---
+// Reading view markers aren't in the DOM; Live Preview hides the real # chars off
+// the active line. A single ::before holds the whole "###" string (one box can't
+// split per-character) and stays visible regardless of cursor.
+.markdown-rendered h1::before, .HyperMD-header-1::before { content: "#"; }
+.markdown-rendered h2::before, .HyperMD-header-2::before { content: "##"; }
+.markdown-rendered h3::before, .HyperMD-header-3::before { content: "###"; }
+.markdown-rendered h4::before, .HyperMD-header-4::before { content: "####"; }
+.markdown-rendered h5::before, .HyperMD-header-5::before { content: "#####"; }
+.markdown-rendered h6::before, .HyperMD-header-6::before { content: "######"; }
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
+    .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6)::before {
+  position: absolute;
+  right: 100%;          // right edge sits at the heading text's left edge
+  margin-right: 1.3em;  // gap to text — leaves room for the fold arrow on hover
+  white-space: nowrap;  // keep the # string on one line, hanging into the margin
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--heading-formatting);
+  pointer-events: none;
+}
+
+// Live Preview reveals the real inline # chars on the active line; hide them so they
+// don't duplicate the always-on margin marker. The ::before handles the level signal.
+:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
+    .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) .cm-formatting-header {
+  display: none;
+}
+
+// Center the hover fold/collapse arrow in the gap so it doesn't touch the text.
+:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
+    .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) .cm-fold-indicator {
+  margin-right: 0.4em;
+  margin-left: 0.2em;
 }

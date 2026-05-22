@@ -95,16 +95,23 @@ prose while keeping the technical/typewriter character, and it resolved the orig
   "Berkeley Mono", "MonoLisa", "JetBrains Mono", ui-monospace, monospace
   ```
 
-iA Writer Quattro is **open source (SIL OFL)**, so unlike the paid code fonts it can
-be **bundled** in the published theme via `@font-face` — users would need zero setup
-(planned follow-up; source is at `~/code/examples/iA-Fonts/`). Berkeley Mono is Sean's
-local code font; the published default falls back to JetBrains Mono (free). Style
-Settings font pickers for end-users remain a later follow-up.
+iA Writer Quattro is derived from IBM Plex (SIL OFL), but iA's README explicitly
+discourages using their fonts in free themes for other apps — so Tungsten **does not
+bundle it**. The README instead asks users to install iA Writer Quattro themselves
+(free) for the intended look; the stack falls back to system monospace otherwise.
+Berkeley Mono is Sean's local code font; the published default falls back to JetBrains
+Mono (free). Style Settings font pickers for end-users remain a later follow-up.
 
 **Headings** are near-uniform in size (a touch larger than body, not dramatic),
-differentiated by **color grade + weight** and — in Live Preview — the **`#` marker
-count**. Driven by Obsidian's `--hN-size/weight/color` and `--heading-formatting`
-variables, so Live Preview and reading view stay in sync.
+differentiated by **color grade + weight** and **always-on muted `#` markers** that
+hang in the left margin, right-justified against the text and growing leftward per
+level (H1 `#` … H6 `######`). The markers are synthesized with a single `::before`
+per heading in **both** render paths — reading view has no `#` in the DOM, and Live
+Preview hides the real `#` chars off the active line — so they stay visible regardless
+of cursor. The real inline `#` chars are hidden in Live Preview to avoid duplication,
+and the hover fold arrow is nudged to center in the marker-to-text gap. Sizes/weights
+are driven by Obsidian's `--hN-size/weight/color`; marker color by `--heading-formatting`.
+There is no longer an under-heading divider.
 
 ## Architecture / file layout
 
