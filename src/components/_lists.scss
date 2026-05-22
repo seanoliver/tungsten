@@ -1,0 +1,23 @@
+@use '../tokens';
+
+// Quiet, neutral list markers. Restraint over decoration — the warm accent is
+// reserved for things that carry meaning (links, task state), not plain markers.
+// Both render paths must match: reading view (::marker) + Live Preview.
+
+// --- Unordered bullets: faint, uniform ---
+.markdown-rendered :is(ul) > li::marker {
+  color: var(--text-faint);
+}
+.HyperMD-list-line .list-bullet {
+  color: var(--text-faint);
+}
+
+// --- Ordered numbers: muted, regular weight (no bold, no accent) ---
+.markdown-rendered ol > li::marker {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.HyperMD-list-line .cm-formatting-list-ol {
+  color: var(--text-muted);
+  font-weight: 400;
+}

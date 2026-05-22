@@ -41,8 +41,36 @@ Ordered:
 
 Tasks:
 
-- [ ] Unchecked task
-- [x] Completed task
+Styled states:
+
+- [ ] To-do — empty `[ ]`
+- [x] Done — `[x]`
+- [/] In-progress — `[/]`
+- [-] Cancelled — `[-]`
+- [>] Deferred / forwarded — `[>]`
+- [!] Important — `[!]`
+- [?] Question — `[?]`
+
+Other recognized states (unstyled — default checkbox):
+
+- [<] Scheduling — `[<]`
+- [*] Star — `[*]`
+- ["] Quote — `["]`
+- [l] Location — `[l]`
+- [b] Bookmark — `[b]`
+- [i] Information — `[i]`
+- [S] Amount / savings — `[S]`
+- [I] Idea — `[I]`
+- [p] Pro — `[p]`
+- [c] Con — `[c]`
+- [f] Fire — `[f]`
+- [k] Key — `[k]`
+- [w] Win — `[w]`
+- [u] Up — `[u]`
+- [d] Down — `[d]`
+
+Formatting + nesting:
+
 - [ ] Task with **bold** and `inline code`
   - [ ] Nested subtask
   - [x] Nested done
