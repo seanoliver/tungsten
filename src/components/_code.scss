@@ -1,33 +1,95 @@
 @use '../tokens';
 
 // Warm surface for all code (drives reading-view <pre> and Live Preview code lines).
+// --code-size keeps block + inline code the same (smaller) size across both modes.
 body {
   --code-background: #{tokens.$bg-surface-2};
+  --code-size: 0.8em;
+}
+
+// Plain (non-tokenized) code text lives in .cm-hmd-codeblock spans — dim it to match
+// the fainter reading-view code (LP renders it brighter by default).
+.cm-hmd-codeblock {
+  color: var(--text-muted);
 }
 
 // --- Fenced blocks: warm card with a visible border ---
 // Reading view: a single <pre> wrapper.
 .markdown-rendered pre {
+  position: relative;
   padding: 0.9em 1em;
   border: 1px solid #{tokens.$border};
   border-radius: 6px;
 }
 
-// Live Preview: the block is a stack of .cm-line.HyperMD-codeblock; build the border
-// from side rules on every line + top/bottom on the fence lines.
+// Language label — a muted uppercase chip in the top-right corner, identical in both
+// modes. Reading view: synthesize per-language (the fence is hidden, no element to
+// hook). Live Preview: Obsidian provides a real .code-block-flair element.
+// Corner-flush chip: rounded outer corner, borders only on the inner edges. Fixed rem
+// font-size so both modes render the same size regardless of their code font.
+%lang-chip {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  background: #332d26; // slightly lighter than the code surface so the chip stands out
+  // Same border as the surrounding box, so the chip reads as continuous with it.
+  border: 1px solid #{tokens.$border};
+  border-radius: 0 6px 0 6px; // TL/BR square, TR matches the box corner, inner BL rounded
+  padding: 0.2em 0.55em;
+}
+
+.markdown-rendered pre > code[class*="language-"]::before {
+  @extend %lang-chip;
+  position: absolute;
+  top: 0; right: 0;
+  pointer-events: none;
+}
+@each $lang in (ts, tsx, js, jsx, json, jsonc, python, py, bash, sh, shell, zsh,
+    css, scss, sass, less, html, xml, yaml, yml, toml, sql, rust, rs, go, c, cpp,
+    csharp, java, kotlin, kt, swift, php, ruby, rb, md, markdown, dockerfile, diff,
+    graphql, vue, svelte, dart, lua, r) {
+  .markdown-rendered pre > code.language-#{$lang}::before { content: "#{$lang}"; }
+}
+
+// Live Preview: style Obsidian's native language flair into the same chip, flush to
+// the corner (override Obsidian's inset positioning).
+.code-block-flair {
+  @extend %lang-chip;
+  top: 0 !important;
+  right: 0 !important;
+  // Obsidian gives the flair its own (lighter) border and changes it on hover — force
+  // it to match the box border and never change, so the chip stays continuous.
+  border: 1px solid #{tokens.$border} !important;
+  border-radius: 0 6px 0 6px !important;
+  opacity: 1 !important; // Obsidian dims the flair's opacity on hover — keep it solid
+}
+.code-block-flair:hover {
+  border-color: #{tokens.$border} !important;       // border stays the same on hover
+  background: var(--code-background) !important;     // darkens to match the code box
+  color: var(--text-muted) !important;               // bump up a step to offset the
+                                                     // lower contrast on the darker bg
+  opacity: 1 !important;
+}
+
+// Live Preview: the block is a stack of .cm-line.HyperMD-codeblock with per-line
+// backgrounds (the *-bg classes). A plain border gets painted over by that background,
+// so draw the border with inset box-shadow (renders on top): sides on every line,
+// + top on the begin line, + bottom on the end line.
 .HyperMD-codeblock {
-  border-left: 1px solid #{tokens.$border};
-  border-right: 1px solid #{tokens.$border};
   padding-left: 1em !important;
   padding-right: 1em !important;
+  box-shadow: inset 1px 0 0 #{tokens.$border}, inset -1px 0 0 #{tokens.$border};
 }
 .HyperMD-codeblock-begin {
-  border-top: 1px solid #{tokens.$border};
   border-radius: 6px 6px 0 0;
+  box-shadow: inset 1px 0 0 #{tokens.$border}, inset -1px 0 0 #{tokens.$border},
+    inset 0 1px 0 #{tokens.$border};
 }
 .HyperMD-codeblock-end {
-  border-bottom: 1px solid #{tokens.$border};
   border-radius: 0 0 6px 6px;
+  box-shadow: inset 1px 0 0 #{tokens.$border}, inset -1px 0 0 #{tokens.$border},
+    inset 0 -1px 0 #{tokens.$border};
 }
 
 // --- Inline code: a warm chip ---
@@ -48,7 +110,22 @@ body {
 .token.number   { color: #{tokens.$syn-constant}; }
 .token.comment  { color: #{tokens.$syn-comment}; font-style: italic; }
 
-// Syntax — editor (CodeMirror)
-.cm-keyword  { color: #{tokens.$syn-keyword}; }
-.cm-string   { color: #{tokens.$syn-string}; }
-.cm-comment  { color: #{tokens.$syn-comment}; font-style: italic; }
+// Syntax — editor / Live Preview (CodeMirror). Map the full token set to match the
+// reading-view (Prism) colors, so highlighting is consistent across both modes.
+.cm-keyword,
+.cm-tag,
+.cm-tag-name        { color: #{tokens.$syn-keyword}; }   // clay
+.cm-string,
+.cm-string-2        { color: #{tokens.$syn-string}; }    // olive
+.cm-def,
+.cm-property,
+.cm-builtin,
+.cm-attribute,
+.cm-type,
+.cm-variable-2      { color: #{tokens.$syn-function}; }  // gold
+.cm-number,
+.cm-atom,
+.cm-bool            { color: #{tokens.$syn-constant}; }  // mauve
+.cm-comment,
+.cm-meta            { color: #{tokens.$syn-comment}; }   // muted
+.cm-comment         { font-style: italic; }

@@ -105,29 +105,247 @@ body {
 
 body {
   --code-background: #2a251f;
+  --code-size: 0.8em;
+}
+
+.cm-hmd-codeblock {
+  color: var(--text-muted);
 }
 
 .markdown-rendered pre {
+  position: relative;
   padding: 0.9em 1em;
   border: 1px solid #423a30;
   border-radius: 6px;
 }
 
+.code-block-flair, .markdown-rendered pre > code[class*=language-]::before {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  background: #332d26;
+  border: 1px solid #423a30;
+  border-radius: 0 6px 0 6px;
+  padding: 0.2em 0.55em;
+}
+
+.markdown-rendered pre > code[class*=language-]::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.markdown-rendered pre > code.language-ts::before {
+  content: "ts";
+}
+
+.markdown-rendered pre > code.language-tsx::before {
+  content: "tsx";
+}
+
+.markdown-rendered pre > code.language-js::before {
+  content: "js";
+}
+
+.markdown-rendered pre > code.language-jsx::before {
+  content: "jsx";
+}
+
+.markdown-rendered pre > code.language-json::before {
+  content: "json";
+}
+
+.markdown-rendered pre > code.language-jsonc::before {
+  content: "jsonc";
+}
+
+.markdown-rendered pre > code.language-python::before {
+  content: "python";
+}
+
+.markdown-rendered pre > code.language-py::before {
+  content: "py";
+}
+
+.markdown-rendered pre > code.language-bash::before {
+  content: "bash";
+}
+
+.markdown-rendered pre > code.language-sh::before {
+  content: "sh";
+}
+
+.markdown-rendered pre > code.language-shell::before {
+  content: "shell";
+}
+
+.markdown-rendered pre > code.language-zsh::before {
+  content: "zsh";
+}
+
+.markdown-rendered pre > code.language-css::before {
+  content: "css";
+}
+
+.markdown-rendered pre > code.language-scss::before {
+  content: "scss";
+}
+
+.markdown-rendered pre > code.language-sass::before {
+  content: "sass";
+}
+
+.markdown-rendered pre > code.language-less::before {
+  content: "less";
+}
+
+.markdown-rendered pre > code.language-html::before {
+  content: "html";
+}
+
+.markdown-rendered pre > code.language-xml::before {
+  content: "xml";
+}
+
+.markdown-rendered pre > code.language-yaml::before {
+  content: "yaml";
+}
+
+.markdown-rendered pre > code.language-yml::before {
+  content: "yml";
+}
+
+.markdown-rendered pre > code.language-toml::before {
+  content: "toml";
+}
+
+.markdown-rendered pre > code.language-sql::before {
+  content: "sql";
+}
+
+.markdown-rendered pre > code.language-rust::before {
+  content: "rust";
+}
+
+.markdown-rendered pre > code.language-rs::before {
+  content: "rs";
+}
+
+.markdown-rendered pre > code.language-go::before {
+  content: "go";
+}
+
+.markdown-rendered pre > code.language-c::before {
+  content: "c";
+}
+
+.markdown-rendered pre > code.language-cpp::before {
+  content: "cpp";
+}
+
+.markdown-rendered pre > code.language-csharp::before {
+  content: "csharp";
+}
+
+.markdown-rendered pre > code.language-java::before {
+  content: "java";
+}
+
+.markdown-rendered pre > code.language-kotlin::before {
+  content: "kotlin";
+}
+
+.markdown-rendered pre > code.language-kt::before {
+  content: "kt";
+}
+
+.markdown-rendered pre > code.language-swift::before {
+  content: "swift";
+}
+
+.markdown-rendered pre > code.language-php::before {
+  content: "php";
+}
+
+.markdown-rendered pre > code.language-ruby::before {
+  content: "ruby";
+}
+
+.markdown-rendered pre > code.language-rb::before {
+  content: "rb";
+}
+
+.markdown-rendered pre > code.language-md::before {
+  content: "md";
+}
+
+.markdown-rendered pre > code.language-markdown::before {
+  content: "markdown";
+}
+
+.markdown-rendered pre > code.language-dockerfile::before {
+  content: "dockerfile";
+}
+
+.markdown-rendered pre > code.language-diff::before {
+  content: "diff";
+}
+
+.markdown-rendered pre > code.language-graphql::before {
+  content: "graphql";
+}
+
+.markdown-rendered pre > code.language-vue::before {
+  content: "vue";
+}
+
+.markdown-rendered pre > code.language-svelte::before {
+  content: "svelte";
+}
+
+.markdown-rendered pre > code.language-dart::before {
+  content: "dart";
+}
+
+.markdown-rendered pre > code.language-lua::before {
+  content: "lua";
+}
+
+.markdown-rendered pre > code.language-r::before {
+  content: "r";
+}
+
+.code-block-flair {
+  top: 0 !important;
+  right: 0 !important;
+  border: 1px solid #423a30 !important;
+  border-radius: 0 6px 0 6px !important;
+  opacity: 1 !important;
+}
+
+.code-block-flair:hover {
+  border-color: #423a30 !important;
+  background: var(--code-background) !important;
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+}
+
 .HyperMD-codeblock {
-  border-left: 1px solid #423a30;
-  border-right: 1px solid #423a30;
   padding-left: 1em !important;
   padding-right: 1em !important;
+  box-shadow: inset 1px 0 0 #423a30, inset -1px 0 0 #423a30;
 }
 
 .HyperMD-codeblock-begin {
-  border-top: 1px solid #423a30;
   border-radius: 6px 6px 0 0;
+  box-shadow: inset 1px 0 0 #423a30, inset -1px 0 0 #423a30, inset 0 1px 0 #423a30;
 }
 
 .HyperMD-codeblock-end {
-  border-bottom: 1px solid #423a30;
   border-radius: 0 0 6px 6px;
+  box-shadow: inset 1px 0 0 #423a30, inset -1px 0 0 #423a30, inset 0 -1px 0 #423a30;
 }
 
 .markdown-rendered :not(pre) > code,
@@ -161,16 +379,38 @@ body {
   font-style: italic;
 }
 
-.cm-keyword {
+.cm-keyword,
+.cm-tag,
+.cm-tag-name {
   color: #c97b56;
 }
 
-.cm-string {
+.cm-string,
+.cm-string-2 {
   color: #9aa56b;
 }
 
-.cm-comment {
+.cm-def,
+.cm-property,
+.cm-builtin,
+.cm-attribute,
+.cm-type,
+.cm-variable-2 {
+  color: #d9a441;
+}
+
+.cm-number,
+.cm-atom,
+.cm-bool {
+  color: #b58cc0;
+}
+
+.cm-comment,
+.cm-meta {
   color: #7d7565;
+}
+
+.cm-comment {
   font-style: italic;
 }
 
