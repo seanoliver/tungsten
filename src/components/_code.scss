@@ -7,10 +7,9 @@ body {
   --code-size: 0.8em;
 }
 
-// Plain (non-tokenized) code text lives in .cm-hmd-codeblock spans — dim it to match
-// the fainter reading-view code (LP renders it brighter by default).
+// Plain (non-tokenized) code text — dim to match the fainter reading-view code.
 .cm-hmd-codeblock {
-  color: var(--text-muted);
+  color: #{tokens.$text-muted};
 }
 
 // --- Fenced blocks: warm card with a visible border ---
@@ -102,30 +101,52 @@ body {
   font-size: 0.9em;
 }
 
-// Syntax — reading view (Prism)
-.token.keyword  { color: #{tokens.$syn-keyword}; }
-.token.string   { color: #{tokens.$syn-string}; }
-.token.function { color: #{tokens.$syn-function}; }
-.token.constant,
-.token.number   { color: #{tokens.$syn-constant}; }
-.token.comment  { color: #{tokens.$syn-comment}; font-style: italic; }
+// Syntax colors — literal palette applied to BOTH engines so the modes match:
+// Prism (.token-*) in reading view, CodeMirror (.cm-*) in Live Preview.
 
-// Syntax — editor / Live Preview (CodeMirror). Map the full token set to match the
-// reading-view (Prism) colors, so highlighting is consistent across both modes.
+// Reading view (Prism)
+.token.keyword                   { color: #{tokens.$syn-keyword}; }  // clay
+.token.operator                  { color: #{tokens.$text-muted}; }
+.token.punctuation               { color: #{tokens.$text-faint}; }
+.token.string,
+.token.char,
+.token.attr-value                { color: #{tokens.$syn-string}; }   // olive
+.token.function,
+.token.class-name,
+.token.builtin                   { color: #{tokens.$syn-function}; } // gold
+.token.property,
+.token.attr-name                 { color: #{tokens.$text-normal}; }  // neutral keys
+.token.boolean,
+.token.number,
+.token.constant                  { color: #{tokens.$syn-constant}; } // mauve
+.token.tag                       { color: #{tokens.$syn-keyword}; }
+.token.comment                   { color: #{tokens.$syn-comment}; }
+
+// Live Preview (CodeMirror) — same palette. .cm-property comes after .cm-string so a
+// token classed as both (e.g. a JSON key) lands on the neutral property color, matching
+// how reading view paints it.
 .cm-keyword,
 .cm-tag,
-.cm-tag-name        { color: #{tokens.$syn-keyword}; }   // clay
+.cm-tag-name                     { color: #{tokens.$syn-keyword}; }
+.cm-operator                     { color: #{tokens.$text-muted}; }
+.cm-punctuation,
+.cm-bracket                      { color: #{tokens.$text-faint}; }
 .cm-string,
-.cm-string-2        { color: #{tokens.$syn-string}; }    // olive
+.cm-string-2                     { color: #{tokens.$syn-string}; }
 .cm-def,
-.cm-property,
-.cm-builtin,
-.cm-attribute,
 .cm-type,
-.cm-variable-2      { color: #{tokens.$syn-function}; }  // gold
+.cm-variable-2,
+.cm-builtin                      { color: #{tokens.$syn-function}; }
+.cm-property,
+.cm-attribute                    { color: #{tokens.$text-normal}; }
 .cm-number,
 .cm-atom,
-.cm-bool            { color: #{tokens.$syn-constant}; }  // mauve
+.cm-bool                         { color: #{tokens.$syn-constant}; }
 .cm-comment,
-.cm-meta            { color: #{tokens.$syn-comment}; }   // muted
-.cm-comment         { font-style: italic; }
+.cm-meta                         { color: #{tokens.$syn-comment}; }
+
+// Comments italic in both engines.
+.token.comment,
+.cm-comment {
+  font-style: italic;
+}
