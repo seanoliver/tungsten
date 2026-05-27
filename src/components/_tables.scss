@@ -32,3 +32,12 @@
     background-color: #{tokens.$bg-surface-1};
   }
 }
+
+// Live Preview wraps tables in .cm-embed-block.cm-table-widget > .table-wrapper >
+// table.table-editor — those wrappers are shrink-to-fit by default and Obsidian
+// locks their width inline, so !important is needed to make them fill the editor.
+.cm-table-widget,
+.cm-table-widget .table-wrapper,
+.cm-table-widget table.table-editor {
+  width: 100% !important;
+}

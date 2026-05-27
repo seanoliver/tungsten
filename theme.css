@@ -919,6 +919,12 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
   background-color: #221e1a;
 }
 
+.cm-table-widget,
+.cm-table-widget .table-wrapper,
+.cm-table-widget table.table-editor {
+  width: 100% !important;
+}
+
 kbd {
   font-family: var(--font-monospace);
   font-size: 0.8em;
