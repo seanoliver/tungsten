@@ -1,6 +1,174 @@
+@use 'tokens';
+@use 'sass:color';
+
 // Comfortable reading defaults. (Heading styling lives in components/_headings.scss.)
 body {
   --font-text-size: 16px;
   --line-height-normal: 1.6;
   --file-line-width: 42rem; // sane measure for mono
+}
+
+// --- Inline marks ---
+// Layer warm-palette color on top of the existing weight/italic so prose feels
+// dynamic without leaving the theme. Each mark targets BOTH render paths:
+// reading view (real <strong>/<em>/<del>/<mark>) + Live Preview (.cm-* classes).
+//   bold        → amber  (signature emphasis)
+//   italic      → mauve  (softer accent)
+//   bold italic → clay   (strongest, layered)
+//   strike      → faint  (recedes appropriately)
+//   highlight   → amber-tinted background
+
+.markdown-rendered strong,
+.cm-strong {
+  color: #{tokens.$accent};
+}
+
+.markdown-rendered em,
+.cm-em {
+  color: #{tokens.$syn-constant};
+}
+
+// Bold italic — must come after the individual rules so its higher specificity wins.
+.markdown-rendered strong em,
+.markdown-rendered em strong,
+.cm-strong.cm-em {
+  color: #{tokens.$accent-2};
+}
+
+.markdown-rendered del,
+.markdown-rendered s,
+.cm-strikethrough {
+  color: #{tokens.$text-faint};
+}
+
+.markdown-rendered mark,
+.cm-highlight {
+  background-color: #{color.change(tokens.$accent, $alpha: 0.18)};
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 2px;
+}
+
+// --- Links ---
+// Thin warm underline with breathing room (modern editorial); decoration brightens on
+// hover. Three flavors:
+//   internal (resolved)   → amber
+//   external              → clay
+//   internal (unresolved) → muted, dashed underline — "not yet"
+
+.markdown-rendered .internal-link,
+.cm-hmd-internal-link {
+  color: #{tokens.$accent};
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: #{color.change(tokens.$accent, $alpha: 0.4)};
+}
+.markdown-rendered .internal-link:hover,
+.cm-hmd-internal-link:hover {
+  text-decoration-color: #{tokens.$accent};
+}
+
+// External link — neutral text color + clean ↗ glyph. Differentiates from amber
+// internal links by both color and icon, not just underline style.
+.markdown-rendered .external-link,
+.cm-link {
+  color: #{tokens.$text-normal};
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: #{color.change(tokens.$text-normal, $alpha: 0.35)};
+}
+.cm-url {
+  // The URL in source view is metadata, not the readable label — let it recede.
+  color: #{tokens.$text-faint};
+}
+.markdown-rendered .external-link:hover,
+.cm-link:hover {
+  text-decoration-color: #{tokens.$text-normal};
+}
+
+// Replace Obsidian's default external-link icon with a small ↗. Defensive: kill it
+// whether Obsidian draws via background-image or an inline SVG/span.
+.markdown-rendered .external-link {
+  background-image: none !important;
+  padding-right: 0;
+}
+// Hide Obsidian's default external-link icon in BOTH render paths.
+// Reading view: an SVG/span child of the .external-link anchor.
+// Live Preview: an empty span with classes .cm-url.external-link whose icon is drawn
+// via a CSS background — must target the span itself (no child SVG).
+// Scoped so we don't accidentally hide the reading-view <a class="external-link">.
+.markdown-rendered .external-link svg,
+.markdown-rendered .external-link-icon,
+.cm-url.external-link {
+  display: none;
+}
+.markdown-rendered .external-link::after,
+.cm-link:not(.cm-formatting)::after {
+  content: "↗";
+  display: inline-block; // own decoration context — underline doesn't extend here
+  margin-left: 0.2em;
+  font-size: 0.85em;
+  color: #{tokens.$text-faint};
+  text-decoration: none;
+  vertical-align: baseline;
+}
+
+// Unresolved wikilink — recedes hard so it can't be mistaken for a real internal
+// link: much dimmer text + dotted underline. Reading view only; Live Preview doesn't
+// expose a resolved/unresolved distinction.
+.markdown-rendered .internal-link.is-unresolved {
+  color: #{tokens.$text-faint};
+  text-decoration-style: dotted;
+  text-decoration-color: #{tokens.$text-faint};
+}
+
+// --- Tags ---
+// Small mauve chip: faint tinted background, accent text, slight letter-spacing for
+// a terminal-label feel. Mauve (vs amber/clay) gives tags their own identity so they
+// don't blend into bold/link emphasis. Live Preview renders the # and the rest in two
+// adjacent spans (.cm-hashtag-begin / -end), so we round only the outer corners and
+// drop borders to keep the two spans reading as one continuous pill.
+
+%tag-chip {
+  background-color: #{color.change(tokens.$syn-constant, $alpha: 0.12)};
+  color: #{tokens.$syn-constant};
+  font-size: 0.85em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+// Reading view — single <a class="tag">
+.markdown-rendered a.tag {
+  @extend %tag-chip;
+  border-radius: 4px;
+  padding: 0.1em 0.45em;
+}
+.markdown-rendered a.tag:hover {
+  background-color: #{color.change(tokens.$syn-constant, $alpha: 0.2)};
+}
+
+// Live Preview — two adjacent spans (.cm-hashtag-begin + .cm-hashtag-end). Compound
+// .cm-meta to outspecify Obsidian's defaults (esp. .cm-formatting dimming the `#`).
+// Both spans share the chip background; only the outer corners round.
+.cm-hashtag.cm-meta {
+  background-color: #{color.change(tokens.$syn-constant, $alpha: 0.12)};
+  color: #{tokens.$syn-constant};
+  font-size: 0.85em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 1; // override .cm-formatting's typical opacity-dimming on the `#` span
+  padding: 0.1em 0;
+}
+.cm-hashtag-begin.cm-meta {
+  padding-left: 0.45em;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+.cm-hashtag-end.cm-meta {
+  padding-right: 0.45em;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
 }
