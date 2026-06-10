@@ -20,31 +20,28 @@
   text-shadow: 0 0 8px #{rgba(tokens.$accent, 0.45)};
 }
 
-// --- Title dedupe -----------------------------------------------------------
-// When a note STARTS with an H1, that H1 is the visible title: hide the inline
-// title (no more doubled name) and transfer the glow to the H1 so the focus
-// chain keeps its third link. CSS cannot compare the H1's text to the filename,
-// so this is structural: any leading H1 wins, even if it differs from the file
-// name. (Exact matching would require a plugin or disabling inline titles.)
+// --- Title dedupe (title-first) ----------------------------------------------
+// The inline title is THE note title: it glows, and it natively sits ABOVE the
+// properties block in both views. When the body duplicates it as a leading H1,
+// hide that H1 — not the inline title — so every note reads title → properties
+// → body with exactly one title. CSS cannot compare text, so this is
+// structural: ANY leading H1 is treated as a duplicate of the filename.
+// DOM structure verified in the app bundle (see
+// docs/investigations/2026-06-09-title-properties-dom.md).
 
-// Live Preview + source mode. :nth-child(1 of .cm-line) = first real line,
-// skipping non-line widgets (e.g. the properties block).
-.markdown-source-view.mod-cm6:has(.cm-content > .HyperMD-header-1:nth-child(1 of .cm-line)) .inline-title {
+// Live Preview + source mode. :nth-child(1 of .cm-line) = first real line
+// (the properties widget is not a .cm-line). CAVEAT: the hidden line still
+// exists in the document — the caret can land in it invisibly. If CodeMirror
+// layout glitches, delete this rule; the cost is the doubled title returning.
+.markdown-source-view.mod-cm6 .cm-content > .HyperMD-header-1:nth-child(1 of .cm-line) {
   display: none;
 }
 
-.markdown-source-view.mod-cm6 .cm-content > .HyperMD-header-1:nth-child(1 of .cm-line) .cm-header {
-  text-shadow: 0 0 8px #{rgba(tokens.$accent, 0.45)};
-}
-
-// Reading view: the first content block (the div right after the inline title,
-// or after the properties block when frontmatter exists) holding an <h1>.
-.markdown-preview-view:has(.markdown-preview-sizer > :is(.inline-title, .metadata-container) + div > h1) .inline-title {
+// Reading view sizer order: .markdown-preview-pusher → .mod-header (inline
+// title) → .mod-frontmatter (properties, if any) → one div per block. Hide the
+// first block's div when it wraps an <h1>.
+.markdown-preview-view .markdown-preview-sizer > :is(.mod-header, .mod-frontmatter) + div:has(> h1) {
   display: none;
-}
-
-.markdown-preview-view .markdown-preview-sizer > :is(.inline-title, .metadata-container) + div > h1 {
-  text-shadow: 0 0 8px #{rgba(tokens.$accent, 0.45)};
 }
 
 // The lit line within the lit pane. Tint sits far below the 18% ==highlight==.

@@ -935,20 +935,12 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
   text-shadow: 0 0 8px rgba(217, 154, 78, 0.45);
 }
 
-.markdown-source-view.mod-cm6:has(.cm-content > .HyperMD-header-1:nth-child(1 of .cm-line)) .inline-title {
+.markdown-source-view.mod-cm6 .cm-content > .HyperMD-header-1:nth-child(1 of .cm-line) {
   display: none;
 }
 
-.markdown-source-view.mod-cm6 .cm-content > .HyperMD-header-1:nth-child(1 of .cm-line) .cm-header {
-  text-shadow: 0 0 8px rgba(217, 154, 78, 0.45);
-}
-
-.markdown-preview-view:has(.markdown-preview-sizer > :is(.inline-title, .metadata-container) + div > h1) .inline-title {
+.markdown-preview-view .markdown-preview-sizer > :is(.mod-header, .mod-frontmatter) + div:has(> h1) {
   display: none;
-}
-
-.markdown-preview-view .markdown-preview-sizer > :is(.inline-title, .metadata-container) + div > h1 {
-  text-shadow: 0 0 8px rgba(217, 154, 78, 0.45);
 }
 
 .theme-dark :is(.cm-line.cm-active, .cm-activeLine) {
