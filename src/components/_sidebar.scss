@@ -39,6 +39,19 @@
 
   // Ribbon ---------------------------------------------------------------------
   --ribbon-background: #{tokens.$bg-surface-1};
+
+  // Status bar -----------------------------------------------------------------
+  // The one chrome surface in the CODE font — terminal status line.
+  --status-bar-background: #{tokens.$bg-base};
+  --status-bar-text-color: #{tokens.$text-faint};
+  --status-bar-border-color: #{rgba(tokens.$border, 0.5)};
+  --status-bar-font-size: 11px;
+}
+
+// Terminal status line: true monospace, unlike the duospaced UI.
+// (No Obsidian variable exists for the status-bar font family.)
+.status-bar {
+  font-family: var(--font-monospace);
 }
 
 // Ribbon icons: faint by default, amber on hover. Scoped to the ribbon — do NOT

@@ -947,6 +947,14 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
   --tab-divider-color: rgba(66, 58, 48, 0.5);
   --tab-font-size: 13px;
   --ribbon-background: #221e1a;
+  --status-bar-background: #1a1714;
+  --status-bar-text-color: #7d7565;
+  --status-bar-border-color: rgba(66, 58, 48, 0.5);
+  --status-bar-font-size: 11px;
+}
+
+.status-bar {
+  font-family: var(--font-monospace);
 }
 
 .theme-dark .side-dock-ribbon-action {
