@@ -937,6 +937,15 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
   --nav-collapse-icon-color: #7d7565;
   --nav-indentation-guide-color: rgba(66, 58, 48, 0.5);
   --nav-heading-color: #7d7565;
+  --tab-container-background: #221e1a;
+  --tab-background-active: #1a1714;
+  --tab-text-color: #7d7565;
+  --tab-text-color-active: #b3a995;
+  --tab-text-color-focused: #7d7565;
+  --tab-text-color-focused-active: #b3a995;
+  --tab-text-color-focused-active-current: #d99a4e;
+  --tab-divider-color: rgba(66, 58, 48, 0.5);
+  --tab-font-size: 13px;
 }
 
 kbd {

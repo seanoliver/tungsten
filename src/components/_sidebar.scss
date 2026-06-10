@@ -23,4 +23,17 @@
   --nav-collapse-icon-color: #{tokens.$text-faint};
   --nav-indentation-guide-color: #{rgba(tokens.$border, 0.5)};
   --nav-heading-color: #{tokens.$text-faint};
+
+  // Tab headers --------------------------------------------------------------
+  // Inactive tabs recede into the panel surface; the active tab is "lit":
+  // amber text + editor-background fill so it reads as connected to the page.
+  --tab-container-background: #{tokens.$bg-surface-1};
+  --tab-background-active: #{tokens.$bg-base};
+  --tab-text-color: #{tokens.$text-faint};
+  --tab-text-color-active: #{tokens.$text-muted};
+  --tab-text-color-focused: #{tokens.$text-faint};
+  --tab-text-color-focused-active: #{tokens.$text-muted};
+  --tab-text-color-focused-active-current: #{tokens.$accent};
+  --tab-divider-color: #{rgba(tokens.$border, 0.5)};
+  --tab-font-size: 13px;
 }
