@@ -5,6 +5,9 @@ $bg-base:      #1a1714;
 $bg-surface-1: #221e1a;
 $bg-surface-2: #2a251f;
 
+// Chrome housing — darker than $bg-base so the editor reads as the lit surface.
+$bg-housing:   #141110;
+
 // Borders / dividers (warm, clearly visible against $bg-base)
 $border: #423a30;
 

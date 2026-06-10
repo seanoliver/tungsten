@@ -3,7 +3,8 @@
 .theme-dark {
   --background-primary:        #{tokens.$bg-base};
   --background-primary-alt:    #{tokens.$bg-surface-1};
-  --background-secondary:      #{tokens.$bg-surface-1};
+  // Inverted elevation: sidebars sit in the dark housing, below the lit editor.
+  --background-secondary:      #{tokens.$bg-housing};
   --background-secondary-alt:  #{tokens.$bg-surface-2};
 
   --text-normal: #{tokens.$text-normal};

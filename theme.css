@@ -2,7 +2,7 @@
 .theme-dark {
   --background-primary: #1a1714;
   --background-primary-alt: #221e1a;
-  --background-secondary: #221e1a;
+  --background-secondary: #141110;
   --background-secondary-alt: #2a251f;
   --text-normal: #e8e0d4;
   --text-muted: #b3a995;
@@ -931,13 +931,13 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
   --nav-item-padding: 2px 8px;
   --nav-item-color: #b3a995;
   --nav-item-color-hover: #e8e0d4;
-  --nav-item-background-hover: #2a251f;
+  --nav-item-background-hover: #1a1714;
   --nav-item-color-active: #d99a4e;
   --nav-item-background-active: transparent;
   --nav-collapse-icon-color: #7d7565;
   --nav-indentation-guide-color: rgba(66, 58, 48, 0.5);
   --nav-heading-color: #7d7565;
-  --tab-container-background: #221e1a;
+  --tab-container-background: #141110;
   --tab-background-active: #1a1714;
   --tab-text-color: #7d7565;
   --tab-text-color-active: #b3a995;
@@ -946,8 +946,8 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
   --tab-text-color-focused-active-current: #d99a4e;
   --tab-divider-color: rgba(66, 58, 48, 0.5);
   --tab-font-size: 13px;
-  --ribbon-background: #221e1a;
-  --status-bar-background: #1a1714;
+  --ribbon-background: #141110;
+  --status-bar-background: #141110;
   --status-bar-text-color: #7d7565;
   --status-bar-border-color: rgba(66, 58, 48, 0.5);
   --status-bar-font-size: 11px;

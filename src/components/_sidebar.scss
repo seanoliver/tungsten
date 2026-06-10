@@ -17,7 +17,7 @@
   --nav-item-padding: 2px 8px;
   --nav-item-color: #{tokens.$text-muted};
   --nav-item-color-hover: #{tokens.$text-normal};
-  --nav-item-background-hover: #{tokens.$bg-surface-2};
+  --nav-item-background-hover: #{tokens.$bg-base}; // hover raises toward the light
   --nav-item-color-active: #{tokens.$accent};
   --nav-item-background-active: transparent;
   --nav-collapse-icon-color: #{tokens.$text-faint};
@@ -27,7 +27,7 @@
   // Tab headers --------------------------------------------------------------
   // Inactive tabs recede into the panel surface; the active tab is "lit":
   // amber text + editor-background fill so it reads as connected to the page.
-  --tab-container-background: #{tokens.$bg-surface-1};
+  --tab-container-background: #{tokens.$bg-housing};
   --tab-background-active: #{tokens.$bg-base};
   --tab-text-color: #{tokens.$text-faint};
   --tab-text-color-active: #{tokens.$text-muted};
@@ -38,11 +38,11 @@
   --tab-font-size: 13px;
 
   // Ribbon ---------------------------------------------------------------------
-  --ribbon-background: #{tokens.$bg-surface-1};
+  --ribbon-background: #{tokens.$bg-housing};
 
   // Status bar -----------------------------------------------------------------
   // The one chrome surface in the CODE font — terminal status line.
-  --status-bar-background: #{tokens.$bg-base};
+  --status-bar-background: #{tokens.$bg-housing};
   --status-bar-text-color: #{tokens.$text-faint};
   --status-bar-border-color: #{rgba(tokens.$border, 0.5)};
   --status-bar-font-size: 11px;
