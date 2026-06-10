@@ -1,1 +1,27 @@
-// Editor surface
+// Editor focus chain — continues the chrome's "live thing" language into the
+// editor, ending at the caret. Glow is reserved for the live note's NAME
+// (tab/file/inline title); deeper links are amber TINT, never glow.
+@use '../tokens';
+@use 'sass:color';
+
+.theme-dark {
+  // The note's name: third voice in the tab/file/title rhyme.
+  --inline-title-color: #{tokens.$accent};
+
+  // The caret is the filament's tip. Obsidian consumes this variable directly.
+  --caret-color: #{tokens.$accent};
+
+  // Selection: amber, replacing the stock blue-gray (the last cold color here).
+  --text-selection: #{color.change(tokens.$accent, $alpha: 0.2)};
+}
+
+// Same halo as the active tab/file (see _sidebar.scss) — keep values in sync.
+.theme-dark .inline-title {
+  text-shadow: 0 0 8px #{rgba(tokens.$accent, 0.45)};
+}
+
+// The lit line within the lit pane. Tint sits far below the 18% ==highlight==.
+// .cm-activeLine is CM6's class; Obsidian LP lines also carry .cm-active.
+.theme-dark :is(.cm-line.cm-active, .cm-activeLine) {
+  background: #{color.change(tokens.$accent, $alpha: 0.04)};
+}

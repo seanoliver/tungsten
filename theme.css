@@ -926,6 +926,20 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
 }
 
 .theme-dark {
+  --inline-title-color: #d99a4e;
+  --caret-color: #d99a4e;
+  --text-selection: rgba(217, 154, 78, 0.2);
+}
+
+.theme-dark .inline-title {
+  text-shadow: 0 0 8px rgba(217, 154, 78, 0.45);
+}
+
+.theme-dark :is(.cm-line.cm-active, .cm-activeLine) {
+  background: rgba(217, 154, 78, 0.04);
+}
+
+.theme-dark {
   --divider-color: rgba(66, 58, 48, 0.5);
   --nav-item-size: 13px;
   --nav-item-padding: 2px 8px;
