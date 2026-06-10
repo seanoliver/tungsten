@@ -935,6 +935,22 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
   text-shadow: 0 0 8px rgba(217, 154, 78, 0.45);
 }
 
+.markdown-source-view.mod-cm6:has(.cm-content > .HyperMD-header-1:nth-child(1 of .cm-line)) .inline-title {
+  display: none;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .HyperMD-header-1:nth-child(1 of .cm-line) .cm-header {
+  text-shadow: 0 0 8px rgba(217, 154, 78, 0.45);
+}
+
+.markdown-preview-view:has(.markdown-preview-sizer > :is(.inline-title, .metadata-container) + div > h1) .inline-title {
+  display: none;
+}
+
+.markdown-preview-view .markdown-preview-sizer > :is(.inline-title, .metadata-container) + div > h1 {
+  text-shadow: 0 0 8px rgba(217, 154, 78, 0.45);
+}
+
 .theme-dark :is(.cm-line.cm-active, .cm-activeLine) {
   background: rgba(217, 154, 78, 0.04);
   border-image: linear-gradient(rgba(217, 154, 78, 0.04) 0 0) fill 0/0/0 100vw;

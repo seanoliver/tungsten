@@ -20,6 +20,33 @@
   text-shadow: 0 0 8px #{rgba(tokens.$accent, 0.45)};
 }
 
+// --- Title dedupe -----------------------------------------------------------
+// When a note STARTS with an H1, that H1 is the visible title: hide the inline
+// title (no more doubled name) and transfer the glow to the H1 so the focus
+// chain keeps its third link. CSS cannot compare the H1's text to the filename,
+// so this is structural: any leading H1 wins, even if it differs from the file
+// name. (Exact matching would require a plugin or disabling inline titles.)
+
+// Live Preview + source mode. :nth-child(1 of .cm-line) = first real line,
+// skipping non-line widgets (e.g. the properties block).
+.markdown-source-view.mod-cm6:has(.cm-content > .HyperMD-header-1:nth-child(1 of .cm-line)) .inline-title {
+  display: none;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .HyperMD-header-1:nth-child(1 of .cm-line) .cm-header {
+  text-shadow: 0 0 8px #{rgba(tokens.$accent, 0.45)};
+}
+
+// Reading view: the first content block (the div right after the inline title,
+// or after the properties block when frontmatter exists) holding an <h1>.
+.markdown-preview-view:has(.markdown-preview-sizer > :is(.inline-title, .metadata-container) + div > h1) .inline-title {
+  display: none;
+}
+
+.markdown-preview-view .markdown-preview-sizer > :is(.inline-title, .metadata-container) + div > h1 {
+  text-shadow: 0 0 8px #{rgba(tokens.$accent, 0.45)};
+}
+
 // The lit line within the lit pane. Tint sits far below the 18% ==highlight==.
 // .cm-activeLine is CM6's class; Obsidian LP lines also carry .cm-active.
 // border-image paints the tint edge-to-edge across the pane: the 100vw outset is
