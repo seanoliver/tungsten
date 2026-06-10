@@ -56,10 +56,29 @@
 
 // Ribbon icons: faint by default, amber on hover. Scoped to the ribbon — do NOT
 // set the global --icon-color variables, they'd mute icons app-wide.
+// Icons are SVG, so the hover glow is drop-shadow (text-shadow is inert on SVG).
 .theme-dark .side-dock-ribbon-action {
   color: var(--text-faint);
 
   &:hover {
     color: var(--text-accent);
+    filter: drop-shadow(0 0 6px #{rgba(tokens.$accent, 0.5)});
+  }
+}
+
+// Glow = "this is the live thing". Exactly two glowing elements, ever:
+// the active tab title and the active file. Static — no transitions.
+.theme-dark .workspace-tab-header.mod-active .workspace-tab-header-inner-title {
+  text-shadow: 0 0 8px #{rgba(tokens.$accent, 0.45)};
+}
+
+.theme-dark .nav-file-title.is-active .nav-file-title-content {
+  text-shadow: 0 0 8px #{rgba(tokens.$accent, 0.45)};
+
+  // Shell-prompt marker: the explorer's cursor is parked at the open file.
+  &::before {
+    content: '\276F  '; // ❯
+    color: var(--text-accent);
+    font-family: var(--font-monospace);
   }
 }

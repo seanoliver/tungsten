@@ -962,6 +962,20 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
 }
 .theme-dark .side-dock-ribbon-action:hover {
   color: var(--text-accent);
+  filter: drop-shadow(0 0 6px rgba(217, 154, 78, 0.5));
+}
+
+.theme-dark .workspace-tab-header.mod-active .workspace-tab-header-inner-title {
+  text-shadow: 0 0 8px rgba(217, 154, 78, 0.45);
+}
+
+.theme-dark .nav-file-title.is-active .nav-file-title-content {
+  text-shadow: 0 0 8px rgba(217, 154, 78, 0.45);
+}
+.theme-dark .nav-file-title.is-active .nav-file-title-content::before {
+  content: "❯ ";
+  color: var(--text-accent);
+  font-family: var(--font-monospace);
 }
 
 kbd {
