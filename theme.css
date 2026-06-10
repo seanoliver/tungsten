@@ -925,6 +925,10 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
   width: 100% !important;
 }
 
+.theme-dark {
+  --divider-color: rgba(66, 58, 48, 0.5);
+}
+
 kbd {
   font-family: var(--font-monospace);
   font-size: 0.8em;

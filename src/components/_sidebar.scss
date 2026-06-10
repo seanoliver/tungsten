@@ -1,1 +1,13 @@
-// Sidebars / file explorer
+// App chrome — sidebars, nav, tabs, ribbon, status bar.
+// The chrome is a quiet warm frame: faint text, no fills, amber only for
+// "you are here" and hover. Depth from surface elevations, not borders.
+// All Obsidian variable names verified against the app bundle (see
+// docs/plans/2026-06-09-app-chrome.md).
+@use '../tokens';
+
+.theme-dark {
+  // Panels & dividers --------------------------------------------------------
+  // Sidebars already sit on --background-secondary (wired in _dark.scss).
+  // Divider between panes: warm border at half strength — present, not drawn-on.
+  --divider-color: #{rgba(tokens.$border, 0.5)};
+}
