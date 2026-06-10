@@ -54,6 +54,20 @@
   font-family: var(--font-monospace);
 }
 
+// tmux-style status line: solid amber block segment at the left end.
+// .status-bar is a flex row of .status-bar-items; ::before is the first child.
+.theme-dark .status-bar::before {
+  content: '\276F'; // ❯
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding: 0 8px;
+  margin-right: 4px;
+  background: var(--text-accent);
+  color: #{tokens.$bg-housing};
+  font-weight: 600;
+}
+
 // Ribbon icons: faint by default, amber on hover. Scoped to the ribbon — do NOT
 // set the global --icon-color variables, they'd mute icons app-wide.
 // Icons are SVG, so the hover glow is drop-shadow (text-shadow is inert on SVG).

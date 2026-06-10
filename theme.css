@@ -957,6 +957,18 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
   font-family: var(--font-monospace);
 }
 
+.theme-dark .status-bar::before {
+  content: "❯";
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding: 0 8px;
+  margin-right: 4px;
+  background: var(--text-accent);
+  color: #141110;
+  font-weight: 600;
+}
+
 .theme-dark .side-dock-ribbon-action {
   color: var(--text-faint);
 }
