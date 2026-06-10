@@ -927,6 +927,16 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
 
 .theme-dark {
   --divider-color: rgba(66, 58, 48, 0.5);
+  --nav-item-size: 13px;
+  --nav-item-padding: 2px 8px;
+  --nav-item-color: #b3a995;
+  --nav-item-color-hover: #e8e0d4;
+  --nav-item-background-hover: #2a251f;
+  --nav-item-color-active: #d99a4e;
+  --nav-item-background-active: transparent;
+  --nav-collapse-icon-color: #7d7565;
+  --nav-indentation-guide-color: rgba(66, 58, 48, 0.5);
+  --nav-heading-color: #7d7565;
 }
 
 kbd {

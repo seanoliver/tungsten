@@ -10,4 +10,17 @@
   // Sidebars already sit on --background-secondary (wired in _dark.scss).
   // Divider between panes: warm border at half strength — present, not drawn-on.
   --divider-color: #{rgba(tokens.$border, 0.5)};
+
+  // File explorer / nav ------------------------------------------------------
+  // Compact, terminal-like rows. Active file = amber text, no fill.
+  --nav-item-size: 13px;
+  --nav-item-padding: 2px 8px;
+  --nav-item-color: #{tokens.$text-muted};
+  --nav-item-color-hover: #{tokens.$text-normal};
+  --nav-item-background-hover: #{tokens.$bg-surface-2};
+  --nav-item-color-active: #{tokens.$accent};
+  --nav-item-background-active: transparent;
+  --nav-collapse-icon-color: #{tokens.$text-faint};
+  --nav-indentation-guide-color: #{rgba(tokens.$border, 0.5)};
+  --nav-heading-color: #{tokens.$text-faint};
 }
