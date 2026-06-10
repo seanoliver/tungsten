@@ -946,6 +946,14 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
   --tab-text-color-focused-active-current: #d99a4e;
   --tab-divider-color: rgba(66, 58, 48, 0.5);
   --tab-font-size: 13px;
+  --ribbon-background: #221e1a;
+}
+
+.theme-dark .side-dock-ribbon-action {
+  color: var(--text-faint);
+}
+.theme-dark .side-dock-ribbon-action:hover {
+  color: var(--text-accent);
 }
 
 kbd {

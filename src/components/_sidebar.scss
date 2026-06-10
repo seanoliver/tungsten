@@ -36,4 +36,17 @@
   --tab-text-color-focused-active-current: #{tokens.$accent};
   --tab-divider-color: #{rgba(tokens.$border, 0.5)};
   --tab-font-size: 13px;
+
+  // Ribbon ---------------------------------------------------------------------
+  --ribbon-background: #{tokens.$bg-surface-1};
+}
+
+// Ribbon icons: faint by default, amber on hover. Scoped to the ribbon — do NOT
+// set the global --icon-color variables, they'd mute icons app-wide.
+.theme-dark .side-dock-ribbon-action {
+  color: var(--text-faint);
+
+  &:hover {
+    color: var(--text-accent);
+  }
 }
