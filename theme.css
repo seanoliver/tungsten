@@ -937,6 +937,7 @@ input[type=checkbox].task-list-item-checkbox[data-task=d]::after {
 
 .theme-dark :is(.cm-line.cm-active, .cm-activeLine) {
   background: rgba(217, 154, 78, 0.04);
+  border-image: linear-gradient(rgba(217, 154, 78, 0.04) 0 0) fill 0/0/0 100vw;
 }
 
 .theme-dark {

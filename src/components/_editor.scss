@@ -22,6 +22,11 @@
 
 // The lit line within the lit pane. Tint sits far below the 18% ==highlight==.
 // .cm-activeLine is CM6's class; Obsidian LP lines also carry .cm-active.
+// border-image paints the tint edge-to-edge across the pane: the 100vw outset is
+// ink overflow (like box-shadow) — no layout shift, no scrollbars — and the pane
+// boundary clips it.
 .theme-dark :is(.cm-line.cm-active, .cm-activeLine) {
   background: #{color.change(tokens.$accent, $alpha: 0.04)};
+  border-image: linear-gradient(#{color.change(tokens.$accent, $alpha: 0.04)} 0 0)
+    fill 0 / 0 / 0 100vw;
 }
